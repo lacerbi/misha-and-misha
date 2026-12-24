@@ -27,7 +27,6 @@ img{display:block;image-rendering:pixelated}
 .cover header{position:absolute;z-index:1;inset:max(1.1rem,env(safe-area-inset-top)) 0 auto;padding:0 1rem}
 h1{font:400 min(13.4vw,7rem)/1 'Fell SC',Georgia,serif;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 0 .5em #000}
 h1 i{font-family:Fell,Georgia,serif;color:var(--ember)}
-.tag{font-style:italic;font-size:min(4.05vw,1.5rem);color:#aaa28e;margin-top:.35em}
 .cover .line{position:absolute;z-index:1;inset:auto 1rem max(1.4rem,env(safe-area-inset-bottom));font-size:1.6rem;text-shadow:0 0 .4em #000,0 0 1em #000}
 
 section{max-width:34rem;margin:0 auto;padding:5.5rem 1.5rem}
@@ -41,13 +40,10 @@ p+p{margin-top:.5rem}
 .end{padding-top:1rem;padding-bottom:max(6rem,env(safe-area-inset-bottom))}
 .end strong{display:block;font-weight:400;color:var(--ember);font-size:2.1rem;line-height:1.2;margin:1.6rem 0}
 .end small{display:block;margin-top:3.5rem;font:.62rem Pixel,monospace;color:#5b5749}
-/* One ending for a phone, another for a laptop. */
-.end .laptop{display:none}
-@media (hover:hover) and (pointer:fine){.end .laptop{display:block}.end .phone{display:none}}
+
 @media (min-aspect-ratio:1/1){
   .cover{height:100vh;min-height:34rem}
   h1{font-size:min(8vw,12vh)}
-  .tag{font-size:min(2vw,3vh)}
 }
 </style>
 </head>
@@ -59,9 +55,8 @@ p+p{margin-top:.5rem}
     <picture><source media="(min-aspect-ratio:1/1)" srcset="img/wide_crow.png"><img class="crow" src="img/cover_crow.png" alt=""></picture>
     <header>
       <h1>Misha <i>&amp;</i> Misha</h1>
-      <p class="tag">A virtual adventure inspired by the life of a cat</p>
     </header>
-    <p class="line">Two humans have disappeared.</p>
+    <p class="line">Their two hoomans have disappeared.</p>
   </div>
 
   <section class="faces">
@@ -78,17 +73,15 @@ p+p{margin-top:.5rem}
   <section style="padding-top:0">
     <ul class="specs">
       <li>1 OR 2 PLAYERS</li>
-      <li>1 LAPTOP REQUIRED</li>
+      <li>2 CONTROLLERS REQUIRED</li>
       <li>TREATS NOT INCLUDED</li>
       <li>ONLY 1 COPY EXISTS</li>
     </ul>
   </section>
 
   <section class="end">
-    <p class="phone">This telephone is too small for what comes next.</p>
-    <strong class="phone">Go and get your laptop.</strong>
-    <strong class="laptop">You have brought the laptop. Good.</strong>
-    <p class="big">The rest is in the family archive.</p>
+    <p>This telephone is too small for what comes next.</p>
+    <strong>Look up.</strong>
     <small>25.12.2026</small>
   </section>
 </main>
