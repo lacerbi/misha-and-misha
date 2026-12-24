@@ -38,7 +38,11 @@ p,strong{text-wrap:balance}
 p+p{margin-top:.5rem}
 .specs{font:.72rem/2.6 Pixel,monospace;color:var(--dim);list-style:none;padding:1.4rem .5rem;border:solid #2a2935;border-width:2px 0}
 .end{padding-top:1rem;padding-bottom:max(6rem,env(safe-area-inset-bottom))}
-.end strong{display:block;font-weight:400;color:var(--ember);font-size:2.1rem;line-height:1.2;margin:1.6rem 0}
+.end strong{display:block;font-weight:400;color:var(--ember);font-size:2.1rem;line-height:1.2;margin:.8rem 0 1.6rem}
+/* The lamp and the words under it fit on one screen together. */
+.lamp{width:calc(100% + 3rem);height:56vh;height:56svh;margin:1rem -1.5rem 0;object-fit:contain}
+@media (prefers-reduced-motion:no-preference){.lamp.lit{animation:flicker 1.1s steps(1)}}
+@keyframes flicker{0%{opacity:.15}12%{opacity:1}22%{opacity:.3}32%{opacity:1}60%{opacity:.55}66%,100%{opacity:1}}
 .end small{display:block;margin-top:3.5rem;font:.62rem Pixel,monospace;color:#5b5749}
 
 @media (min-aspect-ratio:1/1){
@@ -81,7 +85,8 @@ p+p{margin-top:.5rem}
 
   <section class="end">
     <p>This telephone is too small for what comes next.</p>
-    <strong>Look up.</strong>
+    <img class="lamp" id="lamp" src="img/lamp.png" width="1200" height="1600" alt="A lamp.">
+    <strong>Look here.</strong>
     <small>25.12.2026</small>
   </section>
 </main>
@@ -98,6 +103,9 @@ const during=async(name,ms)=>{cover.classList.add(name);await wait(ms);cover.cla
     await wait(2600+Math.random()*3200);
   }
 })();
+// The lamp flickers once, when half of it is on the screen.
+const lamp=document.getElementById('lamp');
+new IntersectionObserver((seen,watch)=>{if(seen[0].isIntersecting){lamp.classList.add('lit');watch.disconnect();}},{threshold:.5}).observe(lamp);
 </script>
 </body>
 </html>
